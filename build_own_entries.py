@@ -8,6 +8,8 @@ later: sub-commentaries, manuals and other works), spelling (of the texts, where
 the texts, separated by " | "). A program finds the entry by its forms: the longest form first.
 lookup.json: the same and the preferred terms, for the audit tool: every row of the glossary, and for each DPD
 headword ("lemma"), word form and phrase as written in the texts ("forms") the numbers of its rows, counted from 0.
+phrases.csv and PHRASES.md: every phrase of the glossary, and every word that has its own rendering in one context, with the
+Venerable's rendering, where it stands and in which forms. PHRASES.md is for reading.
 not-found.csv: entries found nowhere in the texts and not in DPD, with DPD's or the text's nearest spelling where there is one.
 Words are found by the stem and the usual endings, phrases word by word in any inflected form (DPD). The forms are
 made by a program and were not read one by one. Needs openpyxl.
@@ -142,7 +144,39 @@ def main(src, db, cst, out):
     xlsx = sorted(glob.glob(os.path.join(b.HERE, 'glossary', 'Venerable*.xlsx')))[-1]
     rows = [[str(r[2]), str(r[3]), str(r[4] or '')] for r in openpyxl.load_workbook(xlsx, read_only=True).active.iter_rows(min_row=2, values_only=True)
             if r[2] and str(r[2]).strip() and r[3] and str(r[3]).strip()]
-    fm = {}
+    fm, phrases = {}, []
+    for m in sorted(gl):                         # every phrase, also one that DPD has as a headword ("evaṃ me sutaṃ")
+        if ' ' in m:
+            ws, hits = search(m)
+            if not any(hits.values()) and m in NEAR:
+                ws, hits = search(NEAR[m])
+            fs = [f for f, _ in sorted(sum(hits.values(), C.Counter()).items(), key=lambda q: (-q[1], q[0]))]
+            for f in fs:
+                fm[f] = sorted(set(fm.get(f, [])) | {x[2] for x in gl[m]})
+            for x in gl[m]:
+                phrases.append([rows[x[2]][0].strip(), x[0], x[1], 'phrase'] + [sum(hits[k].values()) for k in ('mul', 'att', 'later')] + [' | '.join(fs)])
+    for r in rows:                               # a word with a note in brackets: its rendering beside that word, or in that work
+        if ' ' not in b.head(r[0]) and re.search(r'[(\[<]', r[0]):
+            phrases.append([r[0].strip(), r[1].strip(), r[2].strip(), 'in context', '', '', '', ''])
+    with open(os.path.join(out, 'phrases.csv'), 'w', encoding='utf-8', newline='') as f:
+        w = csv.writer(f, lineterminator='\n')
+        w.writerow(['pali', 'english', 'greek', 'type', 'root', 'commentary', 'later', 'forms'])
+        w.writerows(phrases)
+    cell = lambda t: re.sub(r'\s+', ' ', str(t)).replace('|', '/').replace('<', '&lt;').strip()
+    with open(os.path.join(out, 'PHRASES.md'), 'w', encoding='utf-8') as f:
+        ph, cx = [x for x in phrases if x[3] == 'phrase'], [x for x in phrases if x[3] != 'phrase']
+        f.write('# The phrases of Venerable Ñāṇadassana\n\nHow the Venerable renders these Pāli phrases. **A phrase goes before the single words in it:** where the '
+                'phrase stands in a sentence, his rendering of the phrase is used, in the grammar of the sentence.\n\nMade from his glossary by '
+                '`build_own_entries.py`; do not edit this page by hand. The same list with every form found in the texts: `phrases.csv`.\n\n'
+                '## 1. Phrases (%d)\n\n"Places" counts the root texts and the commentaries; "–" means that the phrase was not found there in this form.\n\n'
+                '| Pāli | English | Greek | Places |\n|---|---|---|---|\n' % len(ph))
+        for x in ph:
+            f.write('| %s | %s | %s | %s |\n' % (cell(x[0]), cell(x[1]), cell(x[2]), x[4] + x[5] or '–'))
+        f.write('\n## 2. Words with their own rendering in one context (%d)\n\nThe brackets name the context: the word beside it, the subject, or the work. '
+                'Elsewhere the word can have another rendering in the glossary.\n\n| Pāli (context) | English | Greek |\n|---|---|---|\n' % len(cx))
+        for x in cx:
+            f.write('| %s | %s | %s |\n' % tuple(cell(c) for c in x[:3]))
+    print('phrases', len(ph), 'in context', len(cx), 'phrases found in the texts', sum(1 for x in ph if x[7]))
     for m, *_, fs in found:
         for f in fs.split(' | '):
             fm[f] = sorted(set(fm.get(f, [])) | {x[2] for x in gl[m]})

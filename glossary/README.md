@@ -9,7 +9,9 @@ It is the first authority for how a Pāli term is rendered in English and in Gre
 |---|---|
 | `Venerable Nanadassana Glossary 20261226.xlsx` | Only the Venerable's entries. One sheet, 6,148 rows. |
 
-Columns: `Flag`, `Old Row`, `Pali` (C), `English` (D), `Greek` (E), `Notes`, `Row in version 8`.
+| `preferred-terms.csv` | The same terms attached to DPD: one row for each DPD headword (`pali, english, greek`). Made by `build_preferred_terms.py`; never edit it by hand. It is the file for "PaliVerse glossary" in the settings of the PaliVerse Dictionary plugin, where the term stands above DPD's meaning. |
+
+Columns of the Excel file: `Flag`, `Old Row`, `Pali` (C), `English` (D), `Greek` (E), `Notes`, `Row in version 8`.
 
 - 5,738 entries have a Greek rendering.
 - 410 entries are in red in version 8 and have no Greek rendering.

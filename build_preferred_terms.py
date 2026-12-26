@@ -9,7 +9,7 @@ of the glossary, separated by "; ". The wording is never changed. The PaliVerse 
 Entries whose headword DPD writes in another form are joined to DPD's headword: bhagavā is joined to bhagavant.
 Entries that differ from DPD only in long and short vowels or dots are joined when just one DPD headword fits:
 abhijjha is joined to abhijjhā. ALSO joins a few where DPD has both spellings: vedana is joined to vedanā.
-Entries that DPD has no headword for (phrases, some compounds) are listed on the screen and are not in the CSV.
+Entries that DPD has no headword for (phrases, some compounds) are not in this CSV: see build_own_entries.py.
 Needs openpyxl.
 """
 import collections as C, csv, glob, json, os, re, sys, unicodedata
@@ -49,7 +49,8 @@ def main(src, out):
     for r in openpyxl.load_workbook(sorted(glob.glob(os.path.join(HERE, 'glossary', 'Venerable*.xlsx')))[-1],
                                     read_only=True).active.iter_rows(min_row=2, values_only=True):
         if r[2] and r[3] and head(r[2]):
-            gl.setdefault(head(r[2]), []).append((str(r[3]).strip(), str(r[4] or '').strip()))
+            for k in {head(x) for x in re.split(r'\s*[/,]\s*', re.sub(r'\(.*?\)', '', str(r[2])))} - {''}:  # "kiriya, kriya"
+                gl.setdefault(k, []).append((str(r[3]).strip(), str(r[4] or '').strip()))
     lemmas, forms = set(), C.defaultdict(set)
     for name in json.load(open(os.path.join(HERE, 'sets.json'), encoding='utf-8')):
         d = json.load(open(os.path.join(src, name + '.json'), encoding='utf-8'))
@@ -86,7 +87,7 @@ def main(src, out):
             one = lambda n: '; '.join(C.OrderedDict.fromkeys(x[n] for x in rows[l] if x[n]))
             w.writerow([l, one(0), one(1)])
     print(len(gl), 'headwords in the glossary;', len(rows), 'DPD headwords get a preferred term;', len(missing), 'have no DPD headword in the texts')
-    return rows, missing
+    return rows, missing, gl
 
 
 if __name__ == '__main__':

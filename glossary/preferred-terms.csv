@@ -381,6 +381,8 @@ anāvāsa,non-residence,μη κατοικία
 anīka,military unit,στρατιωτική μονάδα
 anīkadassana,review of military unit,επιθεώρηση στρατιωτικής μονάδας
 anīvaraṇiya,not subject to mental hindrances,μη υποκείμενο στα νοητικά εμπόδια
+apabodhati,avoids,
+apabodheti,avoids,
 apacayagāmī,leading to non-accumulation (of rebirth),οδηγών στη μη-συσσώρευση (της επαναγέννησης)
 apacita,esteemed,"χαίρει εκτίμησης, εκτιμάται"
 apaciti,esteem,εκτίμηση
@@ -802,7 +804,7 @@ bhūmattharaṇa,floor covering,δαπέδωμα
 bhūmi,ground; plane (of existence or of consciousness),έδαφος; επίπεδο (ύπαρξης ή συνείδησης)
 bhūri,"wide, extensive, abundant; the earth; understanding, intelligence, wisdom","ευρύς, εκτεταμένος, άφθονος; η Γη; κατανόηση, ευφυΐα, σοφία"
 bhūripañña,"of extensive wisdom, very wise","ευρείας σοφίας, πολύ σοφός"
-bhūta,what has come to be; factual; primary element; real (seen things); true (speech); ghosts,"αυτό που έχει δημιουργηθεί; πραγματικός; πρωταρχικό στοιχείο; πραγματικός (ορατά πράγματα); αληθής (ομιλία); φαντάσματα, στοιχειά"
+bhūta,"what has come to be; factual; primary element; real (seen things); true (speech); ghosts; beings, living beings","αυτό που έχει δημιουργηθεί; πραγματικός; πρωταρχικό στοιχείο; πραγματικός (ορατά πράγματα); αληθής (ομιλία); φαντάσματα, στοιχειά; όντα, έμβια όντα"
 bhūtagāma,growing plants,αναπτυσσόμενα φυτά
 bhūtapubbaṃ,once in the past,κάποτε στο παρελθόν
 bibbohana,pillow,μαξιλάρι
@@ -852,6 +854,8 @@ byāpādavitakka,thought of anger,λογισμός του θυμού
 byūha,cul-de-sac,αδιέξοδο
 bāhira,"external, outsider","εξωτερικό, εξωτερικός (ξένος)"
 bāhitapāpadhamma,one who has discarded evil,αυτός που έχει απορρίψει το κακό
+bāhulika,living in abundance; luxurious,ζων σε αφθονία; πολυτελής
+bāhullika,living in abundance; luxurious,ζων σε αφθονία; πολυτελής
 bāhusacca,great learning,πολυμάθεια
 bāla,"ignorant, foolish","αδαής, ανόητος"
 ca,and,και
@@ -1333,7 +1337,9 @@ hiri,shame,ντροπή
 hiribala,power of shame,δύναμη της ντροπής
 hita,welfare,"ευημερία, ωφέλεια"
 huṃhuṅkajātika,"disdainful, contemptuous",περιφρονητικός
+hāna,deterioration,χειροτέρευση
 hānabhāgiya,[adj.] conducive to deterioration,συντελεστικό στην χειροτέρευση
+hāni,deterioration,χειροτέρευση
 hīna,"low, inferior","κατώτερος, μικρός"
 hīnādhimuttika,of inferior disposition,κατώτερης διάθεσης
 hīnāyāvattati,returns to lower life,επιστρέφω σε κατώτερη ζωή
@@ -1407,6 +1413,7 @@ jāyattana,marriage as a wife,γάμος ως σύζυγος
 jīva,soul,ψυχή
 jīvita,life,ζωή
 jīvitindriya,life faculty,ζωτική ικανότητα
+kabaḷa,a mouthful; a lump; a morsel.,μπουκιά
 kahāpaṇa,coin,νόμισμα
 kakkhaḷa,hard,σκληρό
 kakkhaḷatā,hardness,σκληρότητα
@@ -1537,6 +1544,7 @@ kilesappahāna,abandoning of mental defilements,εγκατάλειψη νοητ�
 kilesavatthu,basis of mental defilements,βάση νοητικών μολύνσεων
 kilesāvaraṇa,obstruction by mental defilements,παρεμπόδιση από νοητικές μολύνσεις
 kilāsika,"one with eczema, afflicted with eczema",εκζεματικός
+kiriya,"function, functional","λειτουργία, λειτουργικός"
 kiriyavāda,doctrine of the efficacy of actions,διδαχή της αποτελεσματικότητας της δράσης
 kisora,foal,πουλάρι
 kittāvatā,[adv.] in what way?; to what extent? at what point?,
@@ -1555,6 +1563,7 @@ koseyyapāvāra,silk mantle,μεταξωτός μανδύας
 kosiyamissaka,mixed with silk,αναμεμειγμένο με μετάξι
 kovida,"skilled, proficient","επιδέξιος, ειδήμονας"
 koṭṭhaka,porch,πρόπυλο
+kriyā,"function, functional","λειτουργία, λειτουργικός"
 kuha,[adj.] deceitful.; (m.) a cheat.,
 kuhaka,[adj.] deceitful.; (m.) a cheat.,
 kuhana,"[f.] scheming, fraud; [f.] hipocrisy","δολοπλοκία, απάτη; υποκρισία"
@@ -1730,11 +1739,12 @@ majjhimayāma,middle watch (of the night),η μεσαία περίοδος τη�
 makkha,contempt,περιφρόνηση
 mala,stain,"ρύπος, ακαθαρσία"
 mamaṅkāra,mine-making,η ταύτιση με το δικό μου
+mana,mind,νους
 manasikāra,attention,προσοχή
 manasikārakusalatā,skilfulness in attention,επιδεξιότητα στην προσοχή
 manasānupekkhita,examined with the mind,
 manindriya,mind faculty,νοητική ικανότητα
-mano,"mind, mental","νους, νοητικό"
+mano,"mind; mind, mental","νους; νους, νοητικό"
 manodhātu,mind element,στοιχείο του νου
 manoduccarita,mental misconduct,κακή νοητική συμπεριφορά
 manodvāra,mind-door,θύρα του νου
@@ -2112,8 +2122,10 @@ padhāniyaṅga,factor for striving,παράγοντας επίμονης προ
 paduma,lotus; Paduma hell,λωτός; η κόλαση Πάντουμα
 padumaka,"padumaka wood, (kind of wood)","ξύλο παντούμακα, (είδος ξύλου)"
 pageva,early,νωρίς
+paggaha,exertion,διαρκής προσπάθεια
 paggahanimitta,sign of exertion,σημάδι διαρκούς προσπάθειας
 paggaṇhāti,encourages; exerts (oneself),ενθαρρύνει; καταβάλλει διαρκή προσπάθεια
+paggāha,exertion,διαρκής προσπάθεια
 pahitatta,resolute,αποφασισμένος
 pahiṇati,sends,στέλνει
 pahāna,abandoning,εγκατάλειψη
@@ -2278,7 +2290,9 @@ patti,attainment,επίτευξη
 pattādhāraka,prop for bowls,στήριγμα κυπέλλου
 pattānīka,infantry unit,πεζικό τμήμα
 pavana,wilds (of forest); winnowing of grain; the wind,άγριο δάσος; ανέμισμα του σιταριού; άνεμος
+pavatta,course of existence,πορεία ύπαρξης
 pavattamaṃsa,available meat,διαθέσιμο κρέας
+pavatti,course of existence,πορεία ύπαρξης
 pavattinī,woman preceptor,η μέντορας
 paviveka,solitude,"μοναξιά, αποστασιοποίηση"
 pavāraṇakamma,legal act of invitation to admonish,νομική πράξη πρόσκλησης για νουθεσία
@@ -2338,7 +2352,7 @@ paṭhamayāma,first watch (of the night),η πρώτη περίοδος της 
 paṭhamāpattika,become offences at once,γίνονται αμέσως παραπτώματα
 paṭibala,competent,ικανός
 paṭibhāga,counterpart (sign),αντίγραφο (σημάδι)
-paṭibhāna,(poetic) inspiration,(ποιητική) έμπνευση
+paṭibhāna,(poetic) inspiration; discernment; ingenuity,(ποιητική) έμπνευση; οξυδέρκεια; ευφυία
 paṭibhānapaṭisambhidā,analytical knowledge of discernment,αναλυτική γνώση της οξυδέρκειας
 paṭibujjhati,wakes up,ξυπνάει
 paṭibāhati,"prevents, obstructs",παρεμποδίζει
@@ -2491,6 +2505,8 @@ puggala,"person, individual","πρόσωπο, άτομο"
 puggalapaññatti,designation of human types,προσδιορισμός των ανθρώπινων τύπων
 puggalasammukhatā,presence of individuals,παρουσία ατόμων
 puggalika,"individual, belonging to an individual","ατομικός, που ανήκει σε ένα άτομο"
+punabbhava,rebirth,επαναγέννηση
+punabhava,rebirth,επαναγέννηση
 purebhatta,before meal,πριν το γεύμα
 purejāta,prenascence,προγενέστερο
 purekkharoti,[m.] he honours.; [m.] he has preferences; he prefers,
@@ -2522,7 +2538,8 @@ pādodaka,water for washing the feet,νερό για το πλύσιμο των 
 pādukāruḷha,wearing shoes,φορώντας υποδήματα
 pāguññatā,proficiency,ευχέρεια
 pāka,resultant,επακόλουθο
-pākata,"obvious; open, common, unconcealed; vulgar, uncontrolled","πρόδηλο; ανοιχτός, κοινός, αποκαλυμμένος, φανερός; χυδαίος, ασυγκράτητος"
+pākata,"[adj.] well-known; renowned; famous.; obvious; open, common, unconcealed; vulgar, uncontrolled","διάσημος, γνωστός; πρόδηλο; ανοιχτός, κοινός, αποκαλυμμένος, φανερός; χυδαίος, ασυγκράτητος"
+pākaṭa,[adj.] well-known; renowned; famous.,"διάσημος, γνωστός"
 pākāra,wall,τοίχος
 pāmojja,"gladness, joy",χαρά
 pāna,beverage,ρόφημα
@@ -2544,6 +2561,8 @@ pāra,"the far shore, the beyond","η πέρα όχθη, η άλλη όχθη, �
 pāragata,[adj.] one who has gone beyond to the other shore.,
 pāragavesī,[adj.] looking for the other shore or the final end,
 pāragāmī,[m.] going beyond to the other shore.,
+pāramitā,perfection,τελειoποίηση
+pāramī,perfection,τελειoποίηση
 pāraṅgata,gone beyond,αυτός που έχει υπερβεί
 pāripūri,fulfilment,εκπλήρωση
 pārisuddhi,"purification, purity; entire purity","εξαγνισμός, εξάγνιση; πλήρης εξάγνιση"
@@ -2639,6 +2658,7 @@ rūpiya,money,χρήματα
 rūpiyachaḍḍaka,money remover,αυτός που απομακρύνει τα χρήματα
 rūpiyappaṭiggāhaka,acceptant of money,αποδέκτης χρημάτων
 rūpiyasaṃvohāra,monetary transaction,χρηματική συναλλαγή
+rūpupaya,involved with the material body,εμπλεκόμενος με το υλικό σώμα
 rūpārammaṇa,matter as object; visible object,η ύλη ως αντικείμενο; ορατό αντικείμενο
 rūpārūpa,"material matter, materiality in itself",η ύλη αυτή καθ’ εαυτή
 rūpāvacara,fine-material-sphere (of existence),λεπτοφυής υλική σφαίρα (ύπαρξης)
@@ -2711,6 +2731,7 @@ salākaggāhāpaka,distributor of voting tickets,διανομέας ψηφοδε
 sama,tranquillity; righteous; level; calmness; even; fatigue; similar,"γαλήνη; δίκαιος; επίπεδος; ηρεμία; ίσιος, ομαλός; ίσος, ισότιμος; κούραση; παρόμοιος, όμοιος, ομοιόμορφος"
 samagga,being united; complete assembly; in unity,ενωμένος; πλήρης συνέλευση; σε ομόνοια
 samaggakamma,legal act in a complete assembly,νομική πράξη σε πλήρη συνέλευση
+samajīvitā,balanced living,ισορροπημένη ζωή
 samanantara,contiguity,άμεση εγγύτητα
 samannāgata,possessing; endowed with,που διακατέχει; προικισμένος με
 samannāhāra,attentiveness,προσοχή
@@ -2955,12 +2976,13 @@ saññāvimokkha,mitigation due to misperception,ελαφρυντικό λόγω
 saññāvipallāsa,illusion of perception,ψευδαίσθηση της αντίληψης
 saññāvivaṭṭa,turning away through perception,αποδέσμευση μέσω της αντίληψης
 saññī,percipient,αντιληπτικός
-saññīvāda,those who maintain a doctrine of percipient existence,αυτοί που διατηρούν τη διδαχή της αντιληπτικής ύπαρξης
+saññīvāda,those who maintain a doctrine of percipient existence; the doctrine/s of percipient existence,αυτοί που διατηρούν τη διδαχή της αντιληπτικής ύπαρξης; η διδαχή/διδαχές της μη αντιληπτικής ύπαρξης
 saññūḷha,concocted,"επινοημένος, επινοώ"
 saḷāyatana,six sense bases,έξι αισθητήριες βάσεις
 saḷāyatanika,having six sense bases,έχων έξι αισθητήριες βάσεις
+saṃkhitta,contracted,συσταλμένος
 saṃkilesa,"defilement, defiling","μόλυνση, μολύνων, που μολύνει"
-saṃkilesika,subject to defilement,υποκείμενο στη μόλυνση
+saṃkilesika,subject to defilement; mentally defiling,υποκείμενο στη μόλυνση; νοητικά μολυσματικό
 saṃkiliṭṭha,defiled,μολυσμένος
 saṃsagga,"in association, (physical) contact; bonding (between persons)","σε συναναστροφή, (σωματική) επαφή; σύσφιξη δεσμού (μεταξύ ατόμων)"
 saṃsaṭṭha,in company; conjoined,σε συντροφιά; συνδεδεμένο
@@ -3026,6 +3048,7 @@ saṅkhata,conditioned,συνθηκοκρατημένο
 saṅkhatalakkhaṇa,characteristic of the conditioned phenomenon,χαρακτηριστικό του συνθηκοκρατημένου φαινομένου
 saṅkhatādhātu,conditioned element,το συνθηκοκρατημένο στοιχείο
 saṅkhaya,"complete elimination, complete exhaustion","πλήρης εξάλειψη, πλήρης εξάντληση, αφανισμός"
+saṅkhitta,contracted,συσταλμένος
 saṅkhā,reckoning; term,"εκτίμηση, υπολογισμός, θεώρηση; όρος"
 saṅkhāra,"activity, activities; volitional activities; mental activities","δραστηριότητα, δραστηριότητες; βουλητικές δραστηριότητες; νοητικές δραστηριότητες"
 saṅkhārakkhandha,aggregate of mental activities,συνάθροισμα των νοητικών δραστηριοτήτων
@@ -3040,7 +3063,9 @@ saṇati,[saṇ + e] makes a noise.,
 saṇha,"smooth, smoothness","λείος, λειότητα"
 saṭha,fraudulent,δόλιος
 sedakamma,steam treatment,θεραπεία με ατμό
+sekha,trainee,ασκούμενος (μαθητής)
 sekhiya,training rule,κανόνας εξάσκησης
+sekkha,trainee,ασκούμενος (μαθητής)
 sekkhasammata,authorized as disciple in higher training,εγκεκριμένος ως μαθητής ανώτερης εξάσκησης
 senā,army,στρατός
 senābyūha,the massing of the army,η παράταξη του στρατού
@@ -3144,6 +3169,7 @@ suñña,"empty, void","κενό, άδειο"
 suññatā,emptiness,κενότητα
 suññāgāra,empty house,άδεια οικία
 suṅkaghāta,customs post,τελωνείο
+suṇāti,listen and attend closely,
 sā,(m.) a dog.; (f.) (nom. from ta) she.,
 sādhu,good! well done! excellent!,καλώς! συγχαρητήρια! ζήτω!
 sādhāraṇa,"common, universal","κοινός, καθολικός"
@@ -3261,8 +3287,10 @@ theyyacitta,indenting to steal,με πρόθεση κλοπής
 theyyasattha,caravan of thieves,καραβάνι ληστών
 theyyasaṃvāsaka,one who is in communion by theft,αυτός που συγκατοικεί με κλοπή
 theyyasaṅkhāta,reckoned a theft,θεωρούμενο κλοπή
+thina,sloth,νωθρότητα
 thinamiddha,sloth and torpor,νωθρότητα και υπνηλία
 thullaccaya,grave offence,σοβαρό παράπτωμα
+thīna,sloth,νωθρότητα
 ticīvara,three robes,τρεις χιτώνες
 tikicchati,treats medically,θεραπεύει ιατρικά
 tikicchā,medical treatment,ιατρική θεραπεία
@@ -3416,13 +3444,14 @@ upavicāra,exploration,εξερεύνηση
 upaya,involvement,εμπλοκή
 upaḍḍhapaṭivīsa,half share,μισό μερίδιο
 upaṭṭhahati,"last, endure, continue; are present; attends, looks after, serves","διαρκούν, συνεχίζουν; είναι παρών; συμπαραστέκεται, φροντίζει, εξυπερετεί"
+upaṭṭhapeti,"sets on, exerts; provides",προτρέπει; προμηθεύει
 upaṭṭhitassatitā,establishment of mindfulness,εφαρμογή της μνήμης
 upaṭṭhitassatī,mindful; having established mindfulness,μνήμων; ο έχων εφαρμοσμένη μνήμη
 upaṭṭhāka,attendant,"συμπαραστάτης, συνοδός"
 upaṭṭhākakula,supporting family,υποστηρικτική οικογένεια
 upaṭṭhāna,"setting up, establishing; a state room; worship, (divine) service; presence; support, attendance, looking after","εγκαθίδρυση, εδραίωση, εφαρμογή; επίσημη αίθουσα; λατρεία, (θεία) λειτουργία; παρουσία; υποστήριξη, συμπαράσταση, υπηρεσία, παροχή φροντίδας"
 upaṭṭhānasālā,a hall for attendance; assembly hall,αίθουσα εξυπηρέτησης; αίθουσα συνάθροισης
-upaṭṭhāpeti,causes to attend,"προκαλεί να συμπαραστέκεται, συμπαραστέκεται"
+upaṭṭhāpeti,"causes to attend; sets on, exerts; provides","προκαλεί να συμπαραστέκεται, συμπαραστέκεται; προτρέπει; προμηθεύει"
 upaṭṭhāpetvā,sets up; establishes,"εγκαθιστά, εδραιώνει; εφαρμόζει"
 upaṭṭhātuṃ,to attend,να συμπαραστέκεται
 upekkha,equanimity,"αταραξία, ουδετερότητα"
@@ -3677,6 +3706,7 @@ vippavasati,"stays apart, separates from","διαμένει χωριστά, απ
 vippavāsa,"staying apart, separation","χωριστή διαμονή, αποχωρισμός"
 vippayutta,dissociated from,ασυσχέτιστο με
 vippayuttapaccaya,dissociated condition,ασυσχέτιστη συνθήκη
+vippaṭisāra,"regret, remorse","μεταμέλεια, τύψη"
 vipāka,"result, resultant","αποτέλεσμα, επακόλουθο"
 vipākāvaraṇa,obstruction by kamma results,παρεμπόδιση από καρμικό επακόλουθο
 virati,abstinence,αποχή

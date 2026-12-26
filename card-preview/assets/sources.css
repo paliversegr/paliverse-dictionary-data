@@ -1,0 +1,9 @@
+.pvds-ven{font-weight:bold;font-size:15px;line-height:1.4;margin:1px 0 3px;color:#222}
+.pvds-part{font-size:14px}
+.pvds-of{font-weight:normal;font-style:italic;color:#7a1712}
+.pvds-dot{color:#b0893f;font-weight:normal}
+.pvds-top:not(:empty){border-bottom:1px solid #eadfc8;padding-bottom:4px;margin-bottom:4px}
+.pvds-pts{font-size:13px;line-height:1.45;color:#333;margin:2px 0 4px}
+.pvds-long{max-height:190px;overflow:auto;overscroll-behavior:contain;padding-right:6px}
+.pvds-pts sup{font-size:.72em;line-height:0}
+.pvds-credit{color:#8a7a62}

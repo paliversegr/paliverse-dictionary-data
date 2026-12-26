@@ -21,6 +21,12 @@ def text(xml):
     return re.sub(r"<[^>]+>", " ", xml)
 
 
+def text_joined(xml):
+    """The same with the words whole that the edition prints partly in bold: <hi rend="bold">pītī</hi>ti is pītīti."""
+    xml = re.sub(r"<note>.*?</note>", "", xml, flags=re.S)
+    return re.sub(r"<[^>]+>", " ", re.sub(r"</?hi\b[^>]*>", "", xml))
+
+
 def norm(s):
     s = s.lower().replace("ṁ", "ṃ").replace("’", "'").replace("‘", "'")
     return re.sub(r"'+", "'", s)
@@ -38,20 +44,38 @@ def cand(t):
     return out
 
 
+def cand_audit(t):
+    """For a word that DPD does not have as written: the spellings the audit tool tries. Before a quotation mark with ti the
+    last vowel is long, or a final ṃ is lost with the n of nti; and ti can be joined to ādi or pi."""
+    def ends(w):
+        return [w, w + "ṃ"] + ([w[:-1] + SH[w[-1]]] if w[-1:] in SH else [])
+    out = ends(t)
+    m = re.match(r"(.*?)(n?)ti(ād[iī].*|pi)?$", t)
+    if m:
+        out += (ends(m.group(1)) if m.group(1) else []) + ([m.group(3)] if m.group(3) else [])
+    return out
+
+
 def loads(s):
     return json.loads(s) if s else []
 
 
-def main(db_path, out_path, xml_paths):
+def main(db_path, out_path, xml_paths, audit=False):
+    """audit=True is for build_audit_data.py: it adds the words printed partly in bold, and the parts of every
+    deconstruction instead of the first one only."""
     con = sqlite3.connect(db_path)
     version = con.execute("select value from db_info where key='dpd_release_version'").fetchone()[0]
 
     tokens = set()
     total = 0
     for p in xml_paths:
-        toks = TOKEN.findall(norm(text(open(p, encoding="utf-16").read())))
+        xml = open(p, encoding="utf-16").read()
+        toks = TOKEN.findall(norm(text(xml)))
         total += len(toks)
         tokens.update(toks)
+        if audit:
+            tokens.update(TOKEN.findall(norm(text_joined(xml))))
+            tokens.update(p for t in list(tokens) if "'" in t for p in t.split("'"))
 
     def lookup(key):
         r = con.execute("select headwords, grammar, deconstructor from lookup where lookup_key=?", (key,)).fetchone()
@@ -68,11 +92,15 @@ def main(db_path, out_path, xml_paths):
             e = lookup(c)
             if e:
                 forms[c] = e
-    # parts of the first deconstruction, so the card can show each part with its meaning
+        if audit and t not in forms:
+            for c in cand_audit(t):
+                e = None if c in forms else lookup(c)
+                if e:
+                    forms[c] = e
+    # parts of the first deconstruction, so the card can show each part with its meaning (for an audit, of every one)
     for key in list(forms):
-        dec = forms[key][2]
-        if dec:
-            for part in (x.strip() for x in dec[0].split("+")):
+        for dec in forms[key][2] if audit else forms[key][2][:1]:
+            for part in (x.strip() for x in dec.split("+")):
                 if part and part not in forms:
                     e = lookup(part)
                     if e:

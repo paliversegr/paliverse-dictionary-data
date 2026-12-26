@@ -6,6 +6,8 @@ Usage: build_audit_data.py DPD_DB CST_ROMN_DIR SET OUT_JSON        (SET is a nam
 The files of the daily release (build_all.py) hold only the word forms of the root texts, which is what the website
 needs. An audit also reads the commentary, so this file is made from the root texts and their commentaries
 (Aṭṭhakathā) together, in the same format. It is not part of the release, and the website does not read it.
+The commentaries print a quoted word in bold and its ending -ti in plain type (<hi rend="bold">pītī</hi>ti). Such a word is
+read whole here, and the parts of every deconstruction of DPD are taken along, not of the first one only.
 """
 import json
 import os
@@ -24,7 +26,7 @@ def main(db, cst_dir, name, out):
     missing = [p for p in paths if not os.path.exists(p)]
     if missing:
         sys.exit(f"{name}: not found: {', '.join(missing)}")
-    print(name, build_data.main(db, out, paths))
+    print(name, build_data.main(db, out, paths, audit=True))
 
 
 if __name__ == "__main__":

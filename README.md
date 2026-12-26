@@ -35,7 +35,8 @@ Format: `{"v": DPD release, "forms": {form: [headword ids, grammar, deconstructo
 
 `audit/dn-with-commentary.json` holds the word forms of the whole Dīgha Nikāya **and** of its commentaries
 (Aṭṭhakathā), in the format above, from DPD v0.4.20261124. The daily release holds the root texts only, so a word
-of a commentary is often missing there. The audit tool (`paliverse-skills`) takes this file as its source `dpd`
+of a commentary is often missing there. Quoted words with the ending -ti are read whole, and the parts of every
+deconstruction of DPD are included. The audit tool (`paliverse-skills`) takes this file as its source `dpd`
 for a sutta of the Dīgha Nikāya. The website does not read it, and the daily job does not renew it. To make it again:
 
     python3 build_audit_data.py dpd.db cst/romn dn audit/dn-with-commentary.json

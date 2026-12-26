@@ -5,6 +5,8 @@
 
 own-entries.csv: pali, english, greek, type (word / phrase), root, commentary (number of places), forms (as written in
 the texts, separated by " | "). A program finds the entry by its forms: the longest form first.
+lookup.json: the same and the preferred terms, for the audit tool: every row of the glossary, and for each DPD
+headword ("lemma"), word form and phrase as written in the texts ("forms") the numbers of its rows, counted from 0.
 not-found.csv: entries found nowhere, with DPD's or the text's nearest spelling where there is one.
 Words are found by the stem and the usual endings, phrases word by word in any inflected form (DPD). The forms are
 made by a program and were not read one by one. Needs openpyxl.
@@ -19,7 +21,7 @@ END = (r"(?:[aāiīuūoe]|aṃ|iṃ|uṃ|ena|āya|assa|ssa|smiṃ|mhi|amhi|asmi�
 
 def main(src, db, cst, out):
     with contextlib.redirect_stdout(io.StringIO()):
-        _, miss, gl = b.main(src, os.devnull)
+        pref, miss, gl = b.main(src, os.devnull)
     con = sqlite3.connect(db)
     id2l = {i: b.lemma(l) for i, l in con.execute('select id, lemma_1 from dpd_headwords')}
     full = set(id2l.values())
@@ -88,7 +90,7 @@ def main(src, db, cst, out):
                         hits[k][' '.join(s[o:o + len(S)])] += 1
         r, c = sum(hits['mul'].values()), sum(hits['att'].values())
         if r + c:
-            fs = [f for f, _ in (hits['mul'] + hits['att']).most_common()]
+            fs = [f for f, _ in sorted((hits['mul'] + hits['att']).items(), key=lambda q: (-q[1], q[0]))]
             found.append([m, en, el, 'phrase' if len(ws) > 1 else 'word', r, c, ' | '.join(fs)])
         else:
             sug = []
@@ -96,7 +98,7 @@ def main(src, db, cst, out):
                 n = [x for x in near[b.fold(w)] | fidx[b.fold(w)] if x != w]
                 if n and w not in idx:
                     sug.append(w + ' → ' + ' / '.join(sorted(n)[:3]))
-            part = '' if len(ws) != 1 or len(ws[0]) < 7 else next((w for w in idx if w.find(ws[0][:-1]) >= 0), '')
+            part = '' if len(ws) != 1 or len(ws[0]) < 7 else next((w for w in sorted(idx) if ws[0][:-1] in w), '')
             none.append([m, en, el, '; '.join(sug), part])
     for name, headr, rows in (('own-entries.csv', ['pali', 'english', 'greek', 'type', 'root', 'commentary', 'forms'], found),
                               ('not-found.csv', ['pali', 'english', 'greek', 'nearest spelling', 'found only inside'], none)):
@@ -104,6 +106,18 @@ def main(src, db, cst, out):
             w = csv.writer(f, lineterminator='\n')
             w.writerow(headr)
             w.writerows(rows)
+    import hashlib
+    import openpyxl
+    xlsx = sorted(glob.glob(os.path.join(b.HERE, 'glossary', 'Venerable*.xlsx')))[-1]
+    rows = [[str(r[2]), str(r[3]), str(r[4] or '')] for r in openpyxl.load_workbook(xlsx, read_only=True).active.iter_rows(min_row=2, values_only=True)
+            if r[2] and str(r[2]).strip() and r[3] and str(r[3]).strip()]
+    fm = {}
+    for m, _, _, _, _, _, fs in found:
+        for f in fs.split(' | '):
+            fm[f] = sorted(set(fm.get(f, [])) | {x[2] for x in gl[m]})
+    json.dump({'v': 1, 'source': os.path.basename(xlsx), 'source_sha256': hashlib.sha256(open(xlsx, 'rb').read()).hexdigest(), 'rows': rows,
+               'lemma': {l: sorted({x[2] for x in v}) for l, v in pref.items()}, 'forms': fm},
+              open(os.path.join(out, 'lookup.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'), sort_keys=True)
     print(len(miss), 'entries without a DPD headword in the texts:', len(found), 'found,', len(none), 'not found')
     print(C.Counter((x[3], 'root' if x[4] else 'commentary only') for x in found))
     return found, none

@@ -45,12 +45,15 @@ def lemma(l):
 
 
 def main(src, out):
-    gl = C.OrderedDict()
+    gl, n = C.OrderedDict(), -1
     for r in openpyxl.load_workbook(sorted(glob.glob(os.path.join(HERE, 'glossary', 'Venerable*.xlsx')))[-1],
                                     read_only=True).active.iter_rows(min_row=2, values_only=True):
-        if r[2] and r[3] and head(r[2]):
+        if not (r[2] and str(r[2]).strip() and r[3] and str(r[3]).strip()):
+            continue
+        n += 1                                                   # the place of the row among the rows with Pāli and English
+        if head(r[2]):
             for k in {head(x) for x in re.split(r'\s*[/,]\s*', re.sub(r'\(.*?\)', '', str(r[2])))} - {''}:  # "kiriya, kriya"
-                gl.setdefault(k, []).append((str(r[3]).strip(), str(r[4] or '').strip()))
+                gl.setdefault(k, []).append((str(r[3]).strip(), str(r[4] or '').strip(), n))
     lemmas, forms = set(), C.defaultdict(set)
     for name in json.load(open(os.path.join(HERE, 'sets.json'), encoding='utf-8')):
         d = json.load(open(os.path.join(src, name + '.json'), encoding='utf-8'))

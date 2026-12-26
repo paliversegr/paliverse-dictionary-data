@@ -8,9 +8,9 @@ It is the first authority for how a Pāli term is rendered in English and in Gre
 | File | Contents |
 |---|---|
 | `Venerable Nanadassana Glossary 20261226.xlsx` | Only the Venerable's entries. One sheet, 6,148 rows. |
-
 | `preferred-terms.csv` | The same terms attached to DPD: one row for each DPD headword (`pali, english, greek`). Made by `build_preferred_terms.py`; never edit it by hand. It is the file for "PaliVerse glossary" in the settings of the PaliVerse Dictionary plugin, where the term stands above DPD's meaning. |
 | `own-entries.csv` | The entries DPD has no headword for (phrases, compounds), with every form found in the root texts and commentaries. Made by `build_own_entries.py`. The forms were found by a program and were not read one by one. |
+| `lookup.json` | Both lists in one file for the audit tool: each DPD headword, word form and phrase with the rows of the glossary that belong to it. Made by `build_own_entries.py`. |
 | `not-found.csv` | The entries found in neither the root texts nor the commentaries, with the nearest spelling where there is one. A list for checking: nothing here was changed in the glossary. |
 
 Columns of the Excel file: `Flag`, `Old Row`, `Pali` (C), `English` (D), `Greek` (E), `Notes`, `Row in version 8`.
